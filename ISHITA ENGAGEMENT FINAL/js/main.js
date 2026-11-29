@@ -140,16 +140,27 @@
 
   function waitForImages() {
     const imgs = $$('.scene__img, .strip__img, .pan__img, .cutout__img');
-    const decodes = imgs.map(img => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+    // show how far along the pictures are, so a longer first load doesn't look stuck
+    const sub = $('.loader__sub');
+    let done = 0;
+    const decodes = imgs.map(img => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => {
+      done++;
+      if (sub) sub.textContent = 'Preparing your invitation \u00b7 ' + Math.round(done / imgs.length * 100) + '%';
+    }));
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
     const minWait = new Promise(r => setTimeout(r, 1500));
-    const maxWait = new Promise(r => setTimeout(r, 5000));
+    const maxWait = new Promise(r => setTimeout(r, 15000));   // only reached on very slow connections
     return Promise.race([Promise.all([...decodes, fonts, minWait]), maxWait]);
   }
 
   function finishLoading(animated, loader) {
     if (loader) loader.classList.add('is-done');
     root.classList.remove('is-loading');
+    // once the opening animation is over, fetch the gallery photos quietly so they're ready before the first tap
+    setTimeout(() => $$('#polaroids img').forEach(img => {
+      img.loading = 'eager';
+      if (img.decode) img.decode().catch(() => {});
+    }), 3000);
     if (!animated) return;
     if (lenis) lenis.start();
     playIntro();
