@@ -156,11 +156,6 @@
   function finishLoading(animated, loader) {
     if (loader) loader.classList.add('is-done');
     root.classList.remove('is-loading');
-    // once the opening animation is over, fetch the gallery photos quietly so they're ready before the first tap
-    setTimeout(() => $$('#polaroids img').forEach(img => {
-      img.loading = 'eager';
-      if (img.decode) img.decode().catch(() => {});
-    }), 3000);
     if (!animated) return;
     if (lenis) lenis.start();
     playIntro();
