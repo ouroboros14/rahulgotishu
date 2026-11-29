@@ -65,6 +65,15 @@
   let fx = null;      // petal system (set up later)
   let lenis = null;   // smooth scroller (set up later)
 
+  const TOUCH = window.matchMedia('(pointer: coarse)').matches;   // phones & tablets
+
+  /* calls fn(true / false) when an element comes near the screen or leaves it */
+  function watchVisible(el, fn, margin = '100px') {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(true); return; }
+    new IntersectionObserver(es => fn(es[es.length - 1].isIntersecting), { rootMargin: margin }).observe(el);
+  }
+
   /* One definition of "portrait" for the whole page (must match index.html and style.css) */
   const PORTRAIT_Q = '(max-aspect-ratio: 17/20)';
   const portraitMQ = window.matchMedia(PORTRAIT_Q);
@@ -164,7 +173,7 @@
     introChars = $$('[data-split]').flatMap(splitChars);
     gsap.set(introChars, { yPercent: 115, opacity: 0 });
     gsap.set(['.hero__eyebrow', '.hero__date', '.hero__names .amp'], { opacity: 0, y: 14 });
-    gsap.set('#cue', { opacity: 0 });
+    gsap.set('#cue', { autoAlpha: 0 });
   }
 
   function playIntro() {
@@ -173,12 +182,12 @@
       .to('.hero__eyebrow', { opacity: 1, y: 0, duration: 1.1 }, 0.3)
       .to('.hero__names .amp', { opacity: 1, y: 0, duration: 1.2 }, 0.8)
       .to('.hero__date', { opacity: 1, y: 0, duration: 1.1 }, 1.2)
-      .to('#cue', { opacity: 1, duration: 1 }, 1.8);
+      .to('#cue', { autoAlpha: 1, duration: 1 }, 1.8);
     // a soft gold sweep across the first scene
     const sh = $$('.shimmer')[0];
     if (sh) {
-      tl.fromTo(sh, { xPercent: -120, opacity: 0 }, { xPercent: 120, opacity: 0.9, duration: 1.8, ease: 'power1.inOut' }, 0.5)
-        .to(sh, { opacity: 0, duration: 0.5 }, 1.8);
+      tl.fromTo(sh, { xPercent: -120, autoAlpha: 0 }, { xPercent: 120, autoAlpha: 0.9, duration: 1.8, ease: 'power1.inOut', immediateRender: false }, 0.5)
+        .to(sh, { autoAlpha: 0, duration: 0.5 }, 1.8);
     }
   }
 
@@ -186,7 +195,7 @@
      Smooth scroll (Lenis) wired into ScrollTrigger
      ------------------------------------------------------------------------ */
   function initSmoothScroll() {
-    if (!window.Lenis) return;
+    if (!window.Lenis || TOUCH) return;             // phones keep their own (faster) native scrolling
     lenis = new Lenis({
       duration: 1.1,
       easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -421,13 +430,34 @@
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: self => setChapter(self.progress * TOTAL)
-      }
+      },
+      onUpdate: () => cullScenes()               // follows the (smoothed) animation, not the raw scroll
     });
+
+    /* Only draw the scenes that can actually be seen. Each pair is [from, to] in timeline units:
+       from the moment a scene starts to appear until the next one has fully covered it. */
+    const SHOWN = [
+      [-1,       4.2 + D1],
+      [2.4 + D1, 7.2 + DD],
+      [5.2 + DD, 9.9 + E],
+      [8.0 + E,  TOTAL + 1]
+    ];
+    const MARGIN = 0.15;
+    const shown = [];
+    let sway = null, journeyOnScreen = true;
+    function cullScenes() {
+      const t = tl.time();
+      scenes.forEach((s, i) => {
+        const on = t > SHOWN[i][0] - MARGIN && t < SHOWN[i][1] + MARGIN;
+        if (shown[i] !== on) { shown[i] = on; s.style.visibility = on ? '' : 'hidden'; }
+      });
+      if (sway) sway.paused(!(shown[2] && journeyOnScreen));
+    }
 
     /* helpers that avoid "same property, overlapping tweens" conflicts */
     const pulse = (el, at, peak, up, down) => {
-      tl.fromTo(el, { opacity: 0 }, { opacity: peak, duration: up, ease: 'power1.out', immediateRender: false }, at);
-      tl.fromTo(el, { opacity: peak }, { opacity: 0, duration: down, ease: 'power1.in', immediateRender: false }, at + up);
+      tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: peak, duration: up, ease: 'power1.out', immediateRender: false }, at);
+      tl.fromTo(el, { autoAlpha: peak }, { autoAlpha: 0, duration: down, ease: 'power1.in', immediateRender: false }, at + up);
     };
     const sweep = (el, at, dur = 1.3) => {
       tl.fromTo(el, { xPercent: -120 }, { xPercent: 120, duration: dur, ease: 'power1.inOut', immediateRender: false }, at);
@@ -446,7 +476,7 @@
       const slide = i % 2 === 1;
       tl.fromTo(legs[i], { v: 0 }, { v: 1, duration: d, ease: slide ? 'power2.inOut' : 'none', onUpdate: applyStrips, immediateRender: false }, t);
     });
-    tl.fromTo('#cue', { opacity: 1 }, { opacity: 0, duration: 0.35, immediateRender: false }, 0.05);
+    tl.fromTo('#cue', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.35, immediateRender: false }, 0.05);
     tl.fromTo('#hero', { yPercent: 0, opacity: 1 }, { yPercent: -16, opacity: 0, duration: 0.9, ease: 'power2.in', immediateRender: false }, 0.5);
     caption(0, 1.25, 2.1 + D1);                    // stays until just before the café rises over it
 
@@ -472,8 +502,9 @@
     // ── Scene 3: one garba background (landscape or portrait); the couple sway on top ──
     tl.fromTo(imgs[2], { scale: 1 }, { scale: 1.06, duration: 1.0, immediateRender: false }, 7.2 + DD);
     if (cutoutImg) {                                // a little life: the couple sway gently, all the time
-      gsap.to(cutoutImg, { y: -9, rotation: 0.8, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      sway = gsap.to(cutoutImg, { y: -9, rotation: 0.8, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
     }
+    watchVisible($('#journey'), on => { journeyOnScreen = on; stage.classList.toggle('is-offscreen', !on); cullScenes(); });
 
     // ── TRANSITION 3: garba → engaged  (a circle blooms from the "Engaged" hoop) ──
     tl.fromTo(circ, { p: 0 }, { p: 1, duration: 1.9, ease: 'power2.inOut', onUpdate: applyCircle, immediateRender: false }, 8.0 + E);
@@ -486,12 +517,15 @@
     caption(3, 9.3 + E, 11.35 + E);
 
     // ── Out: ivory veil carries us into the invitation ───────────────────
-    tl.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 1.1, ease: 'power1.inOut', immediateRender: false }, 11.5 + E);
+    tl.fromTo(veil, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: 'power1.inOut', immediateRender: false }, 11.5 + E);
     tl.set({}, {}, TOTAL);                         // pin the timeline to exactly TOTAL units
 
     /* --- chapter dots (also work as shortcuts) --- */
+    var chapter;                               // var: setChapter may be called while the timeline is being created
     function setChapter(t) {
       const idx = t < 3.4 + D1 ? 0 : t < 6.2 + DD ? 1 : t < 9.0 + E ? 2 : 3;
+      if (idx === chapter) return;
+      chapter = idx;
       dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
     }
     dots.forEach((btn, i) => {
@@ -507,7 +541,7 @@
     /* --- keep shaped masks correct after any resize --- */
     ScrollTrigger.addEventListener('refreshInit', measure);
     ScrollTrigger.addEventListener('refresh', () => { applyAll(); applyRise(); applyArch(); applyCircle(); });
-    measure(); applyAll(); applyRise(); applyArch(); applyCircle();
+    measure(); applyAll(); applyRise(); applyArch(); applyCircle(); cullScenes();
     $$('.strip__img, .pan__img, .cutout__img, .scene__img').forEach(img => ['load', 'error'].forEach(ev => img.addEventListener(ev, () => { measure(); applyAll(); })));
     imgs[3].addEventListener('load', () => { measure(); applyCircle(); });
   }
@@ -520,7 +554,9 @@
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
     const small = window.innerWidth < 700;
-    const COUNT = small ? 16 : 30;
+    const COUNT = TOUCH || small ? 10 : 26;
+    const FRAME_MS = TOUCH ? 32 : 0;             // phones redraw the petals about 30 times a second
+    let waited = 0;
     const items = [];
     const bursts = [];
     let boost = 1, lastY = window.scrollY;
@@ -532,7 +568,9 @@
     };
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // phones resize constantly while the address bar slides; don't rebuild the canvas for that
+      if (W === window.innerWidth && Math.abs(H - window.innerHeight) < 140) return;
+      dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 1.5);
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -575,13 +613,29 @@
         ctx.ellipse(0, 0, p.s * 0.55, p.s * 0.95, 0, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        ctx.shadowColor = p.col; ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.arc(0, 0, p.s, 0, Math.PI * 2); ctx.fill();
+        const d = p.s + 8;
+        ctx.drawImage(glow(p.col), -d, -d, d * 2, d * 2);
       }
       ctx.restore();
     }
 
+    /* the soft gold dot is painted once per colour and then reused (live canvas blur is very slow) */
+    const glows = {};
+    function glow(col) {
+      if (glows[col]) return glows[col];
+      const c = document.createElement('canvas'); c.width = c.height = 32;
+      const g = c.getContext('2d');
+      const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, col); gr.addColorStop(0.22, col);
+      gr.addColorStop(0.45, col + '66'); gr.addColorStop(1, col + '00');
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+      return (glows[col] = c);
+    }
+
     function tick(time, deltaTime) {
+      waited += deltaTime;
+      if (waited < FRAME_MS) return;
+      deltaTime = waited; waited = 0;
       const dt = Math.min(deltaTime / 16.67, 3);
       const y = window.scrollY;
       boost = lerp(boost, 1 + Math.min(Math.abs(y - lastY) / 16, 3.5), 0.08);
@@ -649,11 +703,10 @@
       scrollTrigger: { trigger: '[data-arch]', start: 'top 85%', once: true }
     });
     // botanicals gently sway forever
-    $$('.sway').forEach(svg => {
-      gsap.fromTo(svg, { rotation: -3 }, {
-        rotation: 3, duration: rand(3.2, 5.2), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: rand(0, 2)
-      });
-    });
+    const sways = $$('.sway').map(svg => gsap.fromTo(svg, { rotation: -3 }, {
+      rotation: 3, duration: rand(3.2, 5.2), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: rand(0, 2), paused: true
+    }));
+    watchVisible($('#invite'), on => sways.forEach(t => t.paused(!on)));
   }
 
   function initCountdown() {
@@ -682,7 +735,13 @@
     const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.mapsQuery);
     // Map preview card: the card links to the venue; the little map is Google's keyless embed
     $('#map-card').href = mapUrl;
-    $('#map-frame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(CONFIG.mapsQuery) + '&output=embed';
+    // The embedded map is heavy, so it is only requested once the visitor is nearly there
+    let mapLoaded = false;
+    watchVisible($('#map-card'), on => {
+      if (!on || mapLoaded) return;
+      mapLoaded = true;
+      $('#map-frame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(CONFIG.mapsQuery) + '&output=embed';
+    }, '300px');
 
     // RSVP
     const rsvp = $('#btn-rsvp');
@@ -736,6 +795,13 @@
     const GAP_Y = 36;                 // clear space between one row and the next (px)
     const GAP_X_MAX = 56;             // clear space between columns (px, shrinks on narrow screens)
     let open = false, busy = false;
+    let onScreen = true;
+    const bobTweens = [];
+    watchVisible($('#memory'), on => {
+      onScreen = on;
+      $('#memory').classList.toggle('is-offscreen', !on);
+      bobTweens.forEach(t => t.paused(!on));
+    });
 
     gsap.set(cards, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.15, opacity: 0 });
 
@@ -801,7 +867,7 @@
             duration: 1.35, delay: i * 0.09, ease: 'back.out(1.25)',
             onComplete: () => {
               if (i === cards.length - 1) busy = false;
-              gsap.to(bobs[i], { y: rand(-7, -3), duration: rand(2.2, 3.2), ease: 'sine.inOut', yoyo: true, repeat: -1 });
+              bobTweens.push(gsap.to(bobs[i], { y: rand(-7, -3), duration: rand(2.2, 3.2), ease: 'sine.inOut', yoyo: true, repeat: -1, paused: !onScreen }));
             }
           });
       });
@@ -813,6 +879,7 @@
       busy = true; open = false;
       const o = origin();
       gsap.killTweensOf(bobs);
+      bobTweens.length = 0;
       gsap.set(bobs, { y: 0 });
       gsap.to(cards, {
         x: o.x, y: o.y, scale: 0.15, opacity: 0, rotation: () => rand(-40, 40),
