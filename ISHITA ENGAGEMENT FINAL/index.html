@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ishita &amp; Rahul — Engagement · 20 December 2026</title>
+  <meta name="description" content="Together with their families, Ishita Parakhiya and Rahul Gevaria invite you to their engagement on 20 December 2026, 9:00 AM onwards, at Saurashtra Patel Samaj, Dahisar East.">
+  <meta name="theme-color" content="#F5EDE0">
+
+  <!-- WhatsApp / social preview.
+       After you deploy, replace the og:image value with the full https:// URL of scene4-engaged.webp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ishita &amp; Rahul — Engagement">
+  <meta property="og:description" content="20 December 2026 · 9:00 AM onwards · Saurashtra Patel Samaj, Dahisar East">
+  <meta property="og:image" content="assets/scene4-engaged.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- scene 1 pictures: landscape screens preload the landscape strips, portrait screens the portrait ones -->
+  <link rel="preload" as="image" href="assets/scene1-strip1.webp" media="(min-aspect-ratio: 17/20)">
+  <link rel="preload" as="image" href="assets/scene1-strip2.webp" media="(min-aspect-ratio: 17/20)">
+  <link rel="preload" as="image" href="assets/scene1-strip3.webp" media="(min-aspect-ratio: 17/20)">
+  <link rel="preload" as="image" href="assets/scene1-strip1-m.webp" media="(max-aspect-ratio: 17/20)">
+  <link rel="preload" as="image" href="assets/scene1-strip3-m.webp" media="(max-aspect-ratio: 17/20)">
+
+  <!-- Runs before first paint: marks JS as available and honours "reduce motion" -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'is-loading');
+      try {
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-anim');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Intro loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span>I</span><i></i><span>R</span>
+    </div>
+    <p class="loader__sub">Preparing your invitation</p>
+  </div>
+
+  <!-- Reusable botanical shapes (drawn in code, no image files needed) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 100 220">
+        <path d="M50 216 C46 160 54 100 50 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <g fill="currentColor">
+          <path transform="translate(49 188) rotate(-38) scale(.85)"  d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(51 164) rotate(-142) scale(.9)"  d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(50 138) rotate(-42) scale(1)"    d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(51 112) rotate(-138) scale(1)"   d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(50 86) rotate(-46) scale(.9)"    d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(50 62) rotate(-134) scale(.8)"   d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(50 38) rotate(-50) scale(.7)"    d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+          <path transform="translate(50 12) rotate(-90) scale(.6)"    d="M0 0 C8 -13 28 -13 38 0 C28 13 8 13 0 0Z"/>
+        </g>
+      </symbol>
+      <symbol id="blossom" viewBox="0 0 40 40">
+        <g fill="currentColor" opacity=".92">
+          <ellipse cx="20" cy="9"  rx="5.6" ry="9" />
+          <ellipse cx="20" cy="9"  rx="5.6" ry="9" transform="rotate(72 20 20)"/>
+          <ellipse cx="20" cy="9"  rx="5.6" ry="9" transform="rotate(144 20 20)"/>
+          <ellipse cx="20" cy="9"  rx="5.6" ry="9" transform="rotate(216 20 20)"/>
+          <ellipse cx="20" cy="9"  rx="5.6" ry="9" transform="rotate(288 20 20)"/>
+        </g>
+        <circle cx="20" cy="20" r="3.2" fill="#C19A6B"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+
+    <!-- =====================================================
+         PART 1 — THE JOURNEY  (pinned, scroll-driven scenes)
+
+         PICTURES: scenes 2, 3 and 4 each have a landscape picture (laptops / desktops / phones held sideways)
+         and a portrait picture (phones & tablets held upright). The browser picks automatically using the
+         <source media="(max-aspect-ratio: 17/20)"> line — keep that exact value in sync with PORTRAIT_Q in
+         js/main.js and the @media block at the bottom of css/style.css.
+         ===================================================== -->
+    <section class="journey" id="journey" aria-label="Our story">
+      <div class="stage" id="stage">
+
+        <!-- SCENE 1 · Vadodara station -->
+        <figure class="scene scene--1" data-scene="1" style="--ox:58%; --oy:50%">
+          <!-- Three panoramic strips laid end to end. One strip is on screen at a time:
+               it slides LEFT and the next strip slides in from the right. -->
+          <div class="scene__frame scene__frame--strips">
+            <div class="strips" id="strips" role="img"
+                 aria-label="Ishita steps down from the Golden Temple train at Vadodara station while Rahul runs along the platform to meet her; the train then pulls away down the track.">
+              <div class="strips__bg" aria-hidden="true">   <!-- colour glow around the strip; it blends from one strip's colours to the next -->
+                <div class="strips__bgcol"></div><div class="strips__bgcol"></div><div class="strips__bgcol"></div>
+              </div>
+              <div class="strips__band">
+                <div class="strips__track">
+                  <!-- Landscape: strips 1, 2, 3.  Portrait: only strip 1 and strip 3 (their *-m pictures);
+                       strip 2 is swapped for a 1-pixel blank so phones never download it. -->
+                  <picture>
+                    <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene1-strip1-m.webp">
+                    <img class="strip__img" src="assets/scene1-strip1.webp" width="1280" height="230" fetchpriority="high" decoding="async" alt="">
+                  </picture>
+                  <picture>
+                    <source media="(max-aspect-ratio: 17/20)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                    <img class="strip__img strip__img--mid" src="assets/scene1-strip2.webp" width="1280" height="226" fetchpriority="high" decoding="async" alt="">
+                  </picture>
+                  <picture>
+                    <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene1-strip3-m.webp">
+                    <img class="strip__img" src="assets/scene1-strip3.webp" width="1280" height="228" fetchpriority="high" decoding="async" alt="">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="scene__cap">
+            <span class="kicker">FIRST MEET</span>
+            <span class="line">Some meetings seem ordinary until you look back and realise they changed everything. Ours began on a platform, without either of us knowing where that one meeting would lead.</span>
+          </figcaption>
+        </figure>
+
+        <!-- SCENE 2 · Pizza café — a single picture (landscape or portrait version). Fills the screen. -->
+        <figure class="scene scene--2" data-scene="2">
+          <div class="scene__frame">
+            <picture>
+              <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene2-closeup-m.webp">
+              <img class="scene__img" src="assets/scene2-closeup.webp" width="1536" height="1024" decoding="async"
+                   alt="Ishita and Rahul sharing a pizza across the table at Pizza by Engineer's.">
+            </picture>
+          </div>
+          <figcaption class="scene__cap">
+            <span class="kicker">PIZZA DATE</span>
+            <span class="line">Our first date at Pizza By Engineers! We were still figuring each other out, talking about little things and getting to know each other. It was a simple outing, but looking back, it’s one of those days we’ll always remember.</span>
+          </figcaption>
+        </figure>
+
+        <!-- SCENE 3 · Garba.
+             A background picture with the dancing couple (a separate cut-out picture) on top, swaying.
+             Each has a landscape and a portrait version:
+               background: scene3-bg.webp      / scene3-garba-m.webp   (portrait: background only, NO couple)
+               couple:     scene3-couple.webp  / scene3-couple-m.webp -->
+
+        <figure class="scene scene--3" data-scene="3">
+          <div class="scene__frame">
+            <picture>
+              <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene3-garba-m.webp">
+              <img class="scene__img" src="assets/scene3-bg.webp" width="1280" height="714" decoding="async" alt="">
+            </picture>
+          </div>
+          <div class="cutout" id="cutout">
+            <picture>
+              <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene3-couple-m.webp">
+              <img class="cutout__img" src="assets/scene3-couple.webp" width="1400" height="1288" decoding="async"
+                   alt="Ishita twirling in a purple lehenga as Rahul, in a navy kurta, leads her in garba.">
+            </picture>
+          </div>
+          <figcaption class="scene__cap">
+            <span class="kicker">BETWEEN THE TWIRLS</span>
+            <span class="line">He wasn’t usually around for Navratri, but this time, he showed up! And of course, we made the most of it – lots of garba, music, dancing and memories we’ll always smile about.</span>
+          </figcaption>
+        </figure>
+
+        <!-- SCENE 4 · Engagement -->
+        <figure class="scene scene--4" data-scene="4" style="--ox:44%; --oy:55%">
+          <div class="scene__frame">
+            <picture>
+              <source media="(max-aspect-ratio: 17/20)" srcset="assets/scene4-engaged-m.webp">
+              <img class="scene__img" src="assets/scene4-engaged.webp"
+                   width="1536" height="1024" decoding="async"
+                   alt="Rahul kneeling to slip a ring onto Ishita's finger beneath an Engaged sign, framed by roses and candles.">
+            </picture>
+          </div>
+          <figcaption class="scene__cap">
+            <span class="kicker">THE PROMISE</span>
+            <span class="line">And here we are! From our first meeting to everything that followed, now, it’s time to put a ring on it and make this forever official!</span>
+          </figcaption>
+        </figure>
+
+        <!-- Effects layers -->
+        <div class="edge" id="edge" aria-hidden="true"></div>
+        <div class="ring" id="ring" aria-hidden="true"></div>
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="wash" id="wash" aria-hidden="true"></div>
+        <div class="veil" id="veil" aria-hidden="true"></div>
+
+        <!-- Hero text (sits on top of scene 1) -->
+        <div class="hero" id="hero">
+          <p class="hero__eyebrow">Together with their families</p>
+          <h1 class="hero__names" aria-label="Ishita and Rahul">
+            <span class="name" data-split aria-hidden="true">Ishita</span>
+            <span class="amp" aria-hidden="true">&amp;</span>
+            <span class="name" data-split aria-hidden="true">Rahul</span>
+          </h1>
+          <p class="hero__date">The Engagement &nbsp;·&nbsp; 20 . 12 . 2026</p>
+        </div>
+
+        <div class="scroll-cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+        <!-- Chapter dots -->
+        <nav class="dots" id="dots" aria-label="Story chapters">
+          <button type="button" data-ch="0" aria-label="Chapter 1: The Platform"></button>
+          <button type="button" data-ch="1" aria-label="Chapter 2: The Café"></button>
+          <button type="button" data-ch="2" aria-label="Chapter 3: The Garba"></button>
+          <button type="button" data-ch="3" aria-label="Chapter 4: The Promise"></button>
+        </nav>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PART 2 — THE INVITATION
+         ===================================================== -->
+    <section class="invite" id="invite" aria-labelledby="invite-title">
+
+      <!-- botanical sprigs -->
+      <div class="deco deco--l1" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+      <div class="deco deco--l2" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+      <div class="deco deco--r1" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+      <div class="deco deco--r2" aria-hidden="true"><svg class="sway"><use href="#sprig"/></svg></div>
+      <div class="deco deco--b1" aria-hidden="true"><svg class="sway"><use href="#blossom"/></svg></div>
+      <div class="deco deco--b2" aria-hidden="true"><svg class="sway"><use href="#blossom"/></svg></div>
+      <div class="deco deco--b3" aria-hidden="true"><svg class="sway"><use href="#blossom"/></svg></div>
+
+      <div class="arch" data-arch>
+        <div class="arch__inner">
+
+          <p class="monogram" data-reveal>#RahulGotIshu</p>
+          <p class="eyebrow" data-reveal>Together with our families</p>
+
+          <h2 class="names" id="invite-title" data-reveal>
+            <span>Ishita</span>
+            <em>&amp;</em>
+            <span>Rahul</span>
+          </h2>
+
+          <p class="lede" data-reveal>
+            warmly invite you to join us as we celebrate the beginning of our <strong>Forever</strong>
+          </p>
+
+          <div class="divider" data-reveal aria-hidden="true"><i></i></div>
+
+          <dl class="details">
+            <div data-reveal>
+              <dt>Date</dt>
+              <dd>Sunday, 20 December 2026</dd>
+            </div>
+            <div data-reveal>
+              <dt>Time</dt>
+              <dd>9:00 AM onwards</dd>
+            </div>
+            <div data-reveal>
+              <dt>Venue</dt>
+              <dd>Saurashtra Patel Samaj<br><span>Dahisar East, Mumbai</span></dd>
+            </div>
+            <div data-reveal>
+              <dt>Dress code</dt>
+              <dd>Shades of White &amp; Pastels
+                <span class="swatches" aria-hidden="true">
+                  <b style="--c:#FFFFFF"></b><b style="--c:#FAF6EE"></b><b style="--c:#C9D6C3"></b><b style="--c:#F2D9D4"></b><b style="--c:#E6D3A6"></b>
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="countdown" id="countdown" data-reveal aria-live="off">
+            <p class="countdown__title" id="cd-title">Counting the days</p>
+            <div class="countdown__grid">
+              <div><b id="cd-d">00</b><span>Days</span></div>
+              <div><b id="cd-h">00</b><span>Hours</span></div>
+              <div><b id="cd-m">00</b><span>Minutes</span></div>
+              <div><b id="cd-s">00</b><span>Seconds</span></div>
+            </div>
+          </div>
+
+          <a class="map-card" id="map-card" href="#" target="_blank" rel="noopener" data-reveal aria-label="Open the venue location in Google Maps">
+            <iframe class="map-card__frame" id="map-frame" title="Map preview of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe>
+            <span class="map-card__tap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tap to open in Google Maps</span>
+          </a>
+
+          <div class="actions" data-reveal>
+            <a class="btn btn--gold" id="btn-rsvp" href="#" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+            <button class="btn" id="btn-cal" type="button">Add to Calendar</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PART 3 — ONE MORE THING  (tap-to-scatter memories)
+         ===================================================== -->
+    <section class="memory" id="memory" aria-labelledby="memory-title">
+      <p class="eyebrow" data-reveal>One more thing</p>
+      <h2 class="memory__title" id="memory-title" data-reveal>Our love story, in frames</h2>
+
+      <button class="orb" id="orb" type="button" data-reveal aria-expanded="false" aria-controls="polaroids">
+        <span class="orb__ring" aria-hidden="true"></span>
+        <span class="orb__label" id="orb-label">Tap for a memory</span>
+      </button>
+
+      <div class="polaroids" id="polaroids">
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/IMG_7384.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/IMG_7387.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/IMG_7385.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/IMG_7386.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/DSC06703-1.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/DSC06638.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/DSC06563-1.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <figure class="polaroid"><div class="polaroid__in"><img src="assets/story2.webp" alt="" loading="lazy" decoding="async"></div></figure>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__small">With love, the Parakhiya &amp; Gevaria families</p>
+    </footer>
+
+  </main>
+
+  <!-- Falling leaves, petals and gold dust -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Libraries (loaded from CDN; the page still works without them, just without animation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <!-- Safety net: never leave a visitor stuck on the loader -->
+  <script>
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l) l.classList.add('is-done');
+      document.documentElement.classList.remove('is-loading');
+    }, 9000);
+  </script>
+</body>
+</html>
