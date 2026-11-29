@@ -106,7 +106,6 @@ html.is-loading { overflow: hidden; }
 .scene {
   position: absolute; inset: 0;
   overflow: hidden;
-  will-change: clip-path;
 }
 .scene--1 { z-index: 1; }
 .scene--2 { z-index: 2; }
@@ -124,7 +123,6 @@ html.is-loading { overflow: hidden; }
   object-fit: cover;
   object-position: var(--ox, 50%) var(--oy, 50%);
   transform-origin: 50% 50%;
-  will-change: transform;
 }
 /* <picture> must not add its own box around the image */
 .scene__frame picture { display: block; width: 100%; height: 100%; }
@@ -172,7 +170,7 @@ html.is-loading { overflow: hidden; }
   inset: 0; top: 0; height: auto; transform: none;
   -webkit-mask-image: none; mask-image: none;
 }
-.strips { position: absolute; inset: 0; overflow: hidden; background: #2B2018; transform-origin: 50% 50%; will-change: transform; }
+.strips { position: absolute; inset: 0; overflow: hidden; background: #2B2018; transform-origin: 50% 50%; }
 .strips__bg { position: absolute; inset: 0; }
 .strips__bgcol { position: absolute; inset: 0; }          /* gradient + fade are set by JS */
 .strips__band {                                   /* top + height are set by JS */
@@ -199,8 +197,10 @@ html.is-loading { overflow: hidden; }
 
 /* the dancing couple (scene 3): a cut-out that sits on top of the background (JS sizes and centres it) */
 .cutout picture { display: block; width: 100%; height: 100%; }
-.cutout { position: absolute; z-index: 1; left: 0; bottom: 0; pointer-events: none; will-change: transform; }
-.cutout__img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 16px 20px rgba(14,6,20,.45)); will-change: transform; }
+.cutout { position: absolute; z-index: 1; left: 0; bottom: 0; pointer-events: none; }
+.cutout__img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 16px 20px rgba(14,6,20,.45)); }
+/* phones & tablets: no live shadow on the large, constantly swaying cut-out */
+@media (pointer: coarse) { .cutout__img { filter: none; } }
 /* caption goes to the top of scene 3 so it never sits on the dancers */
 .scene--3 .scene__cap { top: 0; bottom: auto; padding: calc(env(safe-area-inset-top, 0px) + clamp(22px, 5.5dvh, 60px)) var(--gutter) 0; }
 .scene--3 .scene__cap .line { max-width: 46ch; }
@@ -209,15 +209,13 @@ html.is-loading { overflow: hidden; }
 
 /* ----- effect layers ----- */
 .shimmer {
-  position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(236,218,184,.0) 42%, rgba(232,208,170,.55) 50%, rgba(236,218,184,.0) 58%, transparent 62%);
-  mix-blend-mode: screen;
+  position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; visibility: hidden;
+  background: linear-gradient(105deg, transparent 38%, rgba(236,218,184,.0) 42%, rgba(232,208,170,.38) 50%, rgba(236,218,184,.0) 58%, transparent 62%);
   transform: translateX(-120%);
 }
 .wash {
-  position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0;
-  background: radial-gradient(90% 70% at 50% 45%, rgba(232,196,150,.85), rgba(232,196,150,0) 70%);
-  mix-blend-mode: soft-light;
+  position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; visibility: hidden;
+  background: radial-gradient(90% 70% at 50% 45%, rgba(232,196,150,.34), rgba(232,196,150,0) 70%);
 }
 .ring {
   position: absolute; z-index: 8; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none;
@@ -225,11 +223,13 @@ html.is-loading { overflow: hidden; }
   box-shadow: 0 0 24px 2px rgba(221,192,154,.55), inset 0 0 24px 2px rgba(221,192,154,.35);
 }
 .veil {
-  position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+  position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0; visibility: hidden;
   background:
     radial-gradient(70% 55% at 50% 40%, rgba(232,211,184,.55), transparent 70%),
     linear-gradient(to bottom, var(--ivory), var(--ivory-2));
 }
+
+@media (pointer: coarse) { .ring { box-shadow: none; } }
 
 /* ----- hero text ----- */
 .hero {
@@ -250,7 +250,7 @@ html.is-loading { overflow: hidden; }
   gap: .18em;
 }
 .hero__names .name { display: inline-block; overflow: hidden; padding: 0 .08em .14em 0; }
-.hero__names .ch { display: inline-block; will-change: transform; }
+.hero__names .ch { display: inline-block; }
 .hero__names .amp { font-size: .55em; color: var(--gold-soft); font-style: normal; font-weight: 300; }
 .hero__date {
   font: 500 clamp(.64rem, 1.7vw, .82rem)/1.4 var(--sans);
@@ -457,14 +457,16 @@ html.is-loading { overflow: hidden; }
 .polaroid {
   position: absolute; left: 50%; top: 50%;
   width: clamp(132px, 20vw, 190px);
-  filter: drop-shadow(0 18px 24px rgba(62,47,36,.28));
 }
 .js:not(.no-anim) .polaroid { opacity: 0; }
-.polaroid__in { background: #fff; padding: 7px; border-radius: 3px; }
+.polaroid__in { background: #fff; padding: 7px; border-radius: 3px; box-shadow: 0 18px 28px -6px rgba(62,47,36,.3); }
 .polaroid img { width: 100%; height: auto; border-radius: 1px; }   /* natural aspect ratio — no cropping */
 
 .footer { padding: 40px var(--gutter) calc(48px + env(safe-area-inset-bottom, 0px)); text-align: center; background: var(--sage); color: var(--ink); }
 .footer__small { font: italic 300 1rem/1.4 var(--serif); color: #5B4838; }
+
+/* CSS loops pause while their section is off screen (class set by js/main.js) */
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
 
 /* ==========================================================================
    Falling petals canvas
