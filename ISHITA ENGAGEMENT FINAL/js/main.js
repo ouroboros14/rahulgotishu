@@ -31,7 +31,7 @@
      ------------------------------------------------------------------------ */
   const CONFIG = {
     // Event (India Standard Time, UTC+05:30)
-    eventStart: '2026-12-20T09:00:00+05:30',
+    eventStart: '2026-12-20T08:00:00+05:30',
     durationHours: 4,                      // only used for the calendar file end-time
     eventTitle: 'Ishita & Rahul — Engagement',
     venueName: 'Saurashtra Patel Samaj',
